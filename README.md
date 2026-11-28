@@ -111,8 +111,8 @@ The full guide is in [scripts/BOOK_MODELS.md](scripts/BOOK_MODELS.md).
 ## Still to do
 
 - Make the "Notes" button open the notes panel ([BottomSheet.tsx](src/components/BottomSheet.tsx))
-- Optional VHS-style screen effect (step 5)
-- Fill in real dates and ratings in `books.ts`, and make models for the remaining books
+- Include more books and their models 
+- Equal spacing between each books
 
 ## Folder map
 
