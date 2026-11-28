@@ -1,0 +1,208 @@
+/* ===== Design tokens ===== */
+:root {
+    --color-bg: #f0ecdb;
+    --color-red: #b32d00;
+    --color-black: #181818;
+    --color-placeholder: #cccccc;
+  
+    --font-main: 'Libertinus Math', 'Libertinus Serif', Georgia, serif;
+  
+    --frame-width: 830px;
+    --book-height: 216px;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  
+  /* ===== Base reset ===== */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  
+  html,
+  body {
+    margin: 0;
+    overflow-x: hidden; /* the full-width shelf must not cause sideways scrolling */
+    min-height: 100%;
+    background: var(--color-bg);
+  }
+  
+  body {
+    font-family: var(--font-main);
+    color: var(--color-black);
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  h1,
+  h2,
+  p {
+    margin: 0;
+    font-weight: normal;
+  }
+  
+  /* Buttons that look like plain text ("Notes") */
+  .text-button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+  
+  .text-button:focus-visible {
+    outline: 1px solid var(--color-red);
+    outline-offset: 3px;
+  }
+  
+  /* Grey placeholder box: no radius, no shadow */
+  .placeholder {
+    background: var(--color-placeholder);
+  }
+  
+  /* ===== Page frame ===== */
+  .frame {
+    width: var(--frame-width);
+    margin: 0 auto;
+    padding-bottom: 80px;
+  }
+  
+  /* ===== 1. Header ===== */
+  .header {
+    padding: 60px 0 0 47px;
+  }
+  
+  .header__title {
+    font-size: 26px;
+    color: var(--color-red);
+  }
+  
+  .header__intro {
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  
+  /* ===== 2. Carousel (3D shelf) ===== */
+  /* The canvas spans the full window width so the shelf can loop endlessly.
+     It is 40px taller than the books above and below (room for the lifted,
+     tilted book); the negative margins cancel that out so spacing stays the same. */
+  .carousel {
+    width: 100vw;
+    height: calc(var(--book-height) + 80px);
+    margin: 40px calc(50% - 50vw) -40px;
+    touch-action: pan-y; /* finger drags scrub the shelf, page can still scroll vertically */
+  }
+  
+  /* ===== 3. Book info ===== */
+  .book-info {
+    margin-top: 80px; /* same spot as when the arrow buttons sat above it */
+    text-align: center;
+  }
+  
+  .book-info__author {
+    font-size: 16px;
+  }
+  
+  .book-info__title {
+    font-size: 24px;
+    color: var(--color-red);
+  }
+  
+  .book-info__details {
+    margin-top: 60px;
+    display: flex;
+    justify-content: center;
+    gap: 45px;
+    font-size: 16px;
+  }
+  
+  /* ===== Custom cursor ===== */
+  /* Hide the normal cursor on mouse/trackpad devices */
+  @media (pointer: fine) {
+    html,
+    body,
+    button,
+    a {
+      cursor: none;
+    }
+  }
+  
+  .cursor {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 58px;
+    height: 58px;
+    margin: -29px 0 0 -29px;
+    pointer-events: none;
+    z-index: 100;
+    display: none;
+  }
+  
+  @media (pointer: fine) {
+    .cursor {
+      display: block;
+    }
+  }
+  
+  .cursor__ring {
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--color-black);
+    border-radius: 50%;
+    transition:
+      transform 0.5s var(--ease),
+      background-color 0.4s var(--ease),
+      border-color 0.4s var(--ease);
+  }
+  
+  .cursor__dot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    border-radius: 50%;
+    background: var(--color-black);
+    transition: transform 0.4s var(--ease);
+  }
+  
+  .cursor__label {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #fff;
+    transform: scale(0);
+    transition: transform 0.45s var(--ease);
+  }
+  
+  /* Over a spine: smaller ring */
+  .cursor[data-mode='spine'] .cursor__ring {
+    transform: scale(0.72);
+  }
+  
+  /* Over a button: small ring, no dot */
+  .cursor[data-mode='btn'] .cursor__ring {
+    transform: scale(0.55);
+  }
+  .cursor[data-mode='btn'] .cursor__dot {
+    transform: scale(0);
+  }
+  
+  /* Over the open book: big red disc saying FLIP */
+  .cursor[data-mode='open'] .cursor__ring {
+    transform: scale(1.75);
+    background: var(--color-red);
+    border-color: var(--color-red);
+  }
+  .cursor[data-mode='open'] .cursor__dot {
+    transform: scale(0);
+  }
+  .cursor[data-mode='open'] .cursor__label {
+    transform: scale(1);
+  }
